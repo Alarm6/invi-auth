@@ -8,9 +8,19 @@
 <link rel="icon" href="assets/logo.png?v=documentary-20261205">
 <link rel="preload" href="assets/flight-start.webp" as="image" media="(min-aspect-ratio: 1/1)">
 <link rel="preload" href="assets/flight-start-portrait.webp" as="image" media="(aspect-ratio < 1/1)">
-<link rel="stylesheet" href="style.css?v=flight-framing-20261205">
+<link rel="stylesheet" href="style.css?v=flight-lock-20261205">
 <script src="content.js?v=pump-clearance-20261205" defer></script>
-<script src="app.js?v=flight-loading-20261205" defer></script>
+<script>
+  if (matchMedia('(min-height: 480px) and (prefers-reduced-motion: no-preference)').matches) {
+    document.documentElement.classList.add('flight-loading');
+    window.setTimeout(() => {
+      if (!document.documentElement.classList.contains('flight-loading')) return;
+      window.dispatchEvent(new Event('flight-loading-timeout'));
+      document.documentElement.classList.remove('flight-loading');
+    }, 12000);
+  }
+</script>
+<script src="app.js?v=flight-lock-20261205" defer></script>
 </head>
 <body>
 <header class="header"><div class="wrap bar">
