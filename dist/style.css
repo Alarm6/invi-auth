@@ -150,7 +150,7 @@ footer small { grid-column: 1/-1; border-top: 1px solid #83a29f; padding-top: 16
 .story { width: min(1320px, calc(100% - 112px)); margin-inline: auto }
 .story-flight, .story-hint { display: none }
 .story.story-pending { width: 100% }
-.story-pending .story-screen { position: relative; height: 100svh; overflow: hidden; background: #d7e5e9 url('assets/flight-07-plant.webp') center / cover no-repeat }
+.story-pending .story-screen { position: relative; height: 100svh; overflow: hidden; background: #d7e5e9 url('assets/flight-start.webp') center / cover no-repeat }
 .story-pending .story-panel, .story-pending .story-tabs { display: none }
 .story-scroll { width: 100%; min-height: calc(92svh * var(--story-chapters) + 100svh); background: transparent }
 .story-scroll .story-stage {
