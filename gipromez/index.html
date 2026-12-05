@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИЦ ГИПРОМЕЗ — проектный институт</title>
+<meta name="description" content="Инженерный центр ГИПРОМЕЗ. Исследования и проектирование промышленных объектов.">
+<link rel="icon" href="assets/logo.png?v=documentary-20261205">
+<link rel="preload" href="assets/flight-start.webp" as="image">
+<link rel="stylesheet" href="style.css?v=flight-start-20261205">
+<script src="content.js?v=pump-clearance-20261205" defer></script>
+<script src="app.js?v=flight-loading-20261205" defer></script>
+</head>
+<body>
+<header class="header"><div class="wrap bar">
+  <a class="brand" href="#home" aria-label="ИЦ ГИПРОМЕЗ — главная"><img src="assets/logo.png" alt=""><span>ИЦ ГИПРОМЕЗ<small>Инженерный центр</small></span></a>
+  <nav aria-label="Главная навигация"><a href="#about">Об институте</a><a href="#directions">Направления</a><a href="#projects">Объекты</a></nav>
+  <a class="header-contact" href="#contacts">Контакты</a>
+</div></header>
+<main id="home">
+  <section id="about" class="about" aria-label="Как мы работаем">
+    <div class="story story-pending" id="institute-story">
+      <div class="story-stage">
+        <div class="story-tabs" id="story-tabs" role="tablist" aria-label="Как работает институт"></div>
+        <div class="story-screen">
+          <div class="story-flight" aria-hidden="true"></div>
+          <div class="flight-intro">
+            <p class="eyebrow">Проектный институт · Екатеринбург</p>
+            <h1 id="main-title">Проектируем промышленность</h1>
+            <p>От исследования сырья до проектной документации.</p>
+            <a class="text-link" href="#directions">Направления работы</a>
+          </div>
+          <div class="story-panel" id="story-panel" role="tabpanel"></div>
+        </div>
+        <p class="story-hint">Прокрутите, чтобы продолжить рассказ · <a href="#directions">К направлениям работы</a></p>
+      </div>
+    </div>
+    <noscript><p class="wrap">Мы исследуем сырьё, отрабатываем технологии, проектируем новые производства и модернизацию действующих площадок.</p></noscript>
+  </section>
+  <section class="wrap welcome" id="welcome" aria-labelledby="welcome-title">
+    <figure class="welcome-portrait"><img src="assets/portrait.webp" alt="Портрет из материалов института" loading="lazy"></figure>
+    <div><p class="eyebrow">Слово главного инженера</p><h2 id="welcome-title">Уважаемые коллеги и партнёры!</h2><p>Добро пожаловать в Инженерный центр ГИПРОМЕЗ. Мы объединяем исследователей, технологов и проектировщиков, чтобы превратить данные о сырье и требования заказчика в решения для конкретной производственной площадки.</p><small>Проект обращения для согласования</small></div>
+  </section>
+  <section class="directions" id="directions"><div class="wrap">
+    <h2>Направления работы</h2>
+    <div id="tabs" class="tabs" role="tablist" aria-label="Направления работы"></div>
+    <div id="direction-panel" role="tabpanel"></div>
+  </div></section>
+  <section id="projects" class="wrap projects">
+    <h2>Проекты и площадки</h2>
+    <div id="project-grid" class="project-grid"></div>
+  </section>
+</main>
+<footer id="contacts"><div class="wrap footer-inner">
+  <div><p class="eyebrow">Контакты</p><h2>Обсудим ваш проект</h2><p>620062, Екатеринбург, проспект Ленина, 101, корпус 2</p></div>
+  <div class="contact-links"><a href="tel:+73433469899">+7 (343) 346-98-99</a><a href="mailto:info@gipromez-center.ru">info@gipromez-center.ru</a></div>
+  <button type="button" class="button contact-open" id="contact-open">Заполнить форму для связи</button>
+  <small>ООО «Инженерный центр ГИПРОМЕЗ»</small>
+</div></footer>
+<dialog id="contact-dialog" class="contact-dialog" aria-labelledby="contact-title">
+  <div class="contact-dialog-head"><h2 id="contact-title">Расскажите о проекте</h2><button type="button" id="contact-close" aria-label="Закрыть форму">×</button></div>
+  <form id="contact-form">
+    <label>Имя <input name="name" autocomplete="name" maxlength="100" required></label>
+    <label>Компания <input name="company" autocomplete="organization" maxlength="160"></label>
+    <label>Рабочий e-mail, телефон или Telegram <input name="contact" maxlength="160" required></label>
+    <label>Направление <select name="direction" id="contact-direction"><option value="">Не выбрано</option></select></label>
+    <label>Кратко о задаче <textarea name="message" rows="4" maxlength="1800" required></textarea></label>
+    <label class="contact-consent"><input name="consent" type="checkbox" required> Согласен на передачу указанных данных в Telegram для ответа на обращение.</label>
+    <div class="contact-trap"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="button" type="submit">Отправить заявку</button>
+    <p id="contact-status" role="status"></p>
+  </form>
+</dialog>
+</body>
+</html>
