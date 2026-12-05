@@ -149,6 +149,8 @@ footer small { grid-column: 1/-1; border-top: 1px solid #83a29f; padding-top: 16
 .story-panel figcaption, .story-scroll .story-panel figcaption { background: #f3f8f6f7; color: var(--ink) }
 .story { width: min(1320px, calc(100% - 112px)); margin-inline: auto }
 .story-flight, .story-hint { display: none }
+html.flight-loading { overflow: hidden; overscroll-behavior: none }
+html.flight-loading body { position: fixed; inset: 0; overflow: clip }
 .story.story-pending { width: 100% }
 .story-pending .story-screen { position: relative; height: 100svh; overflow: hidden; container-type: size; background: #d7e5e9 }
 .story-pending .story-screen::before { content: ''; position: absolute; inset: 0; background: url('assets/flight-start.webp') center / auto 100% no-repeat }
@@ -156,6 +158,7 @@ footer small { grid-column: 1/-1; border-top: 1px solid #83a29f; padding-top: 16
   .story-pending .story-screen::before { background-image: url('assets/flight-start-portrait.webp') }
 }
 .story-pending .story-panel, .story-pending .story-tabs { display: none }
+.story-pending .story-flight { display: block; position: absolute; inset: 0; visibility: hidden }
 .story-scroll { width: 100%; min-height: calc(92svh * var(--story-chapters) + 100svh); background: transparent }
 .story-scroll .story-stage {
   position: sticky;

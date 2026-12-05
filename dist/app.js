@@ -131,6 +131,28 @@ let storyFrame = 0;
 let renderer;
 let loadingFlight;
 let flightUnavailable = false;
+let destinationAfterFlight = location.hash;
+const page = document.documentElement;
+
+function finishFlightLoading() {
+  if (!page.classList.contains('flight-loading')) return;
+  page.classList.remove('flight-loading');
+  if (!destinationAfterFlight || destinationAfterFlight === '#home') {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return;
+  }
+  if (location.hash !== destinationAfterFlight) history.pushState(null, '', destinationAfterFlight);
+  document.getElementById(destinationAfterFlight.slice(1))?.scrollIntoView({ behavior: 'instant' });
+}
+
+document.addEventListener('click', event => {
+  if (!page.classList.contains('flight-loading') || event.defaultPrevented ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || link.getAttribute('href') === '#') return;
+  event.preventDefault();
+  destinationAfterFlight = link.getAttribute('href');
+});
 
 function showStory(index) {
   storyIndex = index;
@@ -199,28 +221,37 @@ function configureStory() {
   story.classList.toggle('story-scroll', Boolean(renderer && scrollStory.matches));
   story.classList.toggle('story-arrival', Boolean(renderer && scrollStory.matches));
   story.classList.toggle('story-pending', scrollStory.matches && !renderer && !flightUnavailable);
+  if (renderer || flightUnavailable || !scrollStory.matches) finishFlightLoading();
   requestStoryFrame();
 }
 
+function useStaticStory() {
+  renderer = null;
+  flightUnavailable = true;
+  showStory(storyIndex);
+  configureStory();
+}
+
 function loadFlight() {
-  if (renderer || loadingFlight || !scrollStory.matches) return;
-  loadingFlight = import('./flight-scene.js?v=pump-clearance-20261205')
+  if (renderer || loadingFlight || flightUnavailable || !scrollStory.matches) return;
+  if (!page.classList.contains('flight-loading')) {
+    useStaticStory();
+    return;
+  }
+  const deadline = window.setTimeout(useStaticStory, 10000);
+  loadingFlight = import('./flight-scene.js?v=flight-lock-20261205')
     .then(({ createFlight, chapters }) => {
+      if (flightUnavailable || !scrollStory.matches) return;
       renderer = { render: createFlight(flightHost), chapters };
-      flightHost.querySelector('canvas').addEventListener('webglcontextlost', () => {
-        renderer = null;
-        flightUnavailable = true;
-        showStory(storyIndex);
-        configureStory();
-      });
+      flightHost.querySelector('canvas').addEventListener('webglcontextlost', useStaticStory);
       configureStory();
       cancelAnimationFrame(storyFrame);
       updateStoryFromScroll();
     })
-    .catch(() => {
-      flightUnavailable = true;
-      showStory(storyIndex);
-      configureStory();
+    .catch(useStaticStory)
+    .finally(() => {
+      window.clearTimeout(deadline);
+      loadingFlight = null;
     });
 }
 
@@ -229,14 +260,11 @@ storyChapters.forEach((chapter, index) => {
 });
 window.addEventListener('scroll', requestStoryFrame, { passive: true });
 window.addEventListener('resize', requestStoryFrame);
+window.addEventListener('flight-loading-timeout', useStaticStory, { once: true });
 scrollStory.addEventListener('change', () => { showStory(storyIndex); configureStory(); loadFlight(); });
-new IntersectionObserver((entries, observer) => {
-  if (!entries.some(entry => entry.isIntersecting)) return;
-  observer.disconnect();
-  loadFlight();
-}, { rootMargin: '200px' }).observe(story);
 showStory(0);
 configureStory();
+loadFlight();
 
 const contactDialog = document.querySelector('#contact-dialog');
 const contactForm = document.querySelector('#contact-form');

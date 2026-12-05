@@ -561,7 +561,7 @@ export function createFlight(host) {
     sky.position.copy(camera.position);
     renderer.render(scene, camera);
   }
-  new ResizeObserver(() => {
+  function resize() {
     const { clientWidth: width, clientHeight: height } = host;
     if (!width || !height) return;
     camera.aspect = width / height;
@@ -569,8 +569,10 @@ export function createFlight(host) {
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
     render();
-  }).observe(host);
+  }
 
   host.replaceChildren(renderer.domElement);
+  resize();
+  new ResizeObserver(resize).observe(host);
   return render;
 }
